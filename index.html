@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal · 92 component design system</title>
+<meta name="description" content="Signal is a 92 component design system built with plain HTML, CSS and JavaScript. Browse foundations, actions, inputs, navigation, feedback, data display, overlays and patterns.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0e0c'/%3E%3Crect x='14' y='30' width='36' height='4' fill='%23ff3b30'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%23f3f2ec' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="rail">
+  <div class="rail-brand">
+    <span class="signal-mark" aria-hidden="true"><i></i></span>
+    <div>
+      <p>Design system</p>
+      <h1>Signal<span>.</span></h1>
+    </div>
+  </div>
+  <div class="rail-meta">
+    <span>Edition 04</span>
+    <span>v4.2.0</span>
+  </div>
+  <nav class="rail-nav" id="catNav" aria-label="Component categories"></nav>
+  <div class="rail-foot">
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">
+      <span id="themeLabel">Dark mode</span>
+      <span class="theme-swatch" aria-hidden="true"></span>
+    </button>
+    <p>Plain HTML · CSS · JS<br>No dependencies</p>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="mobile-brand">Signal<span>.</span></div>
+    <label class="top-search">
+      <span class="visually-hidden">Search components</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Search 92 components" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <div class="top-actions">
+      <span class="result-count" id="resultCount">92 components</span>
+      <button class="mobile-cats-btn" id="mobileCatsBtn" type="button" aria-expanded="false" aria-controls="mobileCats">Categories</button>
+    </div>
+  </header>
+
+  <div class="mobile-cats" id="mobileCats" hidden></div>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-top">
+      <p class="eyebrow">Component library / edition 04</p>
+      <p class="hero-note">A working system, not a screenshot. Every part is plain HTML, CSS and JavaScript.</p>
+    </div>
+    <h2 id="heroTitle">The signal<br>is the <em>system.</em></h2>
+    <div class="hero-bottom">
+      <p class="hero-copy">Ninety-two accessible, composable components for product teams that care about the small decisions. Search, filter, read the code, copy it, ship it.</p>
+      <div class="hero-stats">
+        <div><b id="statComponents">92</b><span>components</span></div>
+        <div><b id="statCategories">8</b><span>categories</span></div>
+        <div><b>0</b><span>dependencies</span></div>
+      </div>
+    </div>
+    <div class="token-strip" aria-label="Core colour tokens">
+      <span class="token"><i style="background:#0e0e0c"></i><b>Ink</b><small>#0E0E0C</small></span>
+      <span class="token"><i style="background:#f3f2ec"></i><b>Paper</b><small>#F3F2EC</small></span>
+      <span class="token"><i style="background:#ff3b30"></i><b>Signal</b><small>#FF3B30</small></span>
+      <span class="token"><i style="background:#2545ff"></i><b>Focus</b><small>#2545FF</small></span>
+      <span class="token"><i style="background:#1f7a4d"></i><b>Success</b><small>#1F7A4D</small></span>
+      <span class="token"><i style="background:#d8d5c9"></i><b>Line</b><small>#D8D5C9</small></span>
+    </div>
+  </section>
+
+  <section class="library" aria-labelledby="libraryTitle">
+    <div class="library-head">
+      <div>
+        <h2 id="libraryTitle">All components</h2>
+        <p id="librarySub">Foundations, actions, inputs, navigation, feedback, data, overlays and patterns.</p>
+      </div>
+      <button class="density-btn" id="densityBtn" type="button" aria-pressed="false">Compact view</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="no-results" id="noResults" hidden>
+      <p class="kicker">No matches</p>
+      <h3>Nothing on this frequency.</h3>
+      <p>Try a different term or show every category.</p>
+      <button class="sg-btn sg-btn-secondary" id="resetFilters" type="button">Reset filters</button>
+    </div>
+  </section>
+
+  <footer class="main-foot">
+    <p>Signal is a portfolio design system by Abdullah Abdulwahab.</p>
+    <p class="mono">SIGNAL / 92 PARTS / 2026</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast-mark" aria-hidden="true"></span>
+  <span id="toastText">Code copied</span>
+  <button id="toastClose" type="button" aria-label="Dismiss">Close</button>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="overlay-backdrop" data-close-overlay></div>
+  <section class="overlay-panel" id="overlayPanel" role="dialog" aria-modal="true" aria-labelledby="overlayTitle" tabindex="-1">
+    <button class="overlay-close" type="button" data-close-overlay aria-label="Close dialog">Close</button>
+    <p class="kicker" id="overlayKicker">Modal</p>
+    <h2 id="overlayTitle">Publish this release?</h2>
+    <p id="overlayText">The changes will go live for every workspace on the current plan.</p>
+    <div class="overlay-actions" id="overlayActions">
+      <button class="sg-btn sg-btn-secondary" type="button" data-close-overlay>Cancel</button>
+      <button class="sg-btn sg-btn-primary" type="button" data-close-overlay>Publish release</button>
+    </div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
