@@ -2,6 +2,14 @@
 
 A 92 component design system reference built with plain HTML, CSS and JavaScript. Every specimen is rendered live, and every component ships with a copyable code fragment.
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## What is inside
 
 - Foundations: colour tokens, type, spacing, radius, elevation, grid, icons, motion, focus and dark theme
